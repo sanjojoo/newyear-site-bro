@@ -1,0 +1,277 @@
+/* Основные стили */
+:root{
+  --bg:#061429;
+  --card:#0e304a;
+  --accent:#ffdd57;
+  --glass: rgba(255,255,255,0.04);
+  --text:#fff;
+  font-family: "Segoe UI", Roboto, sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background: linear-gradient(180deg, #061429 0%, #0b2440 60%);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.container{
+  width:100%;
+  max-width:980px;
+  padding:20px;
+  position:relative;
+}
+
+/* header */
+.header{ text-align:center; margin-bottom:18px; }
+.header.small{ display:flex; justify-content:space-between; align-items:center; }
+.header h1{ font-size:2.2rem; margin:0; letter-spacing:1px; }
+.subtitle{ color: #cfe8ff; margin-top:8px; }
+
+/* card */
+.main-card{ display:flex; justify-content:center; }
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border-radius:14px;
+  padding:28px;
+  width:100%;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  border:1px solid rgba(255,255,255,0.04);
+}
+#greeting-text{ font-size:1.1rem; line-height:1.6; margin-bottom:16px; }
+
+/* buttons */
+.buttons{ display:flex; gap:12px; flex-wrap:wrap; }
+.btn{
+  display:inline-block;
+  text-decoration:none;
+  padding:10px 14px; border-radius:10px;
+  background: linear-gradient(90deg, #ff7a7a, #ffb86b);
+  color:#081221; font-weight:600;
+  cursor:pointer;
+  border:none;
+}
+.btn:hover{ transform:translateY(-3px); transition:0.15s; }
+
+/* footer */
+.footer{ text-align:center; margin-top:16px; opacity:0.8; }
+
+/* gallery */
+.gallery{ display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; }
+.photo{ background:var(--glass); padding:8px; border-radius:10px; text-align:center; }
+.photo img{ width:100%; height:150px; object-fit:cover; border-radius:8px; display:block; }
+
+/* wishes */
+.wishes{ display:flex; flex-direction:column; gap:12px; }
+#wish-input{ width:100%; min-height:90px; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:transparent; color:var(--text); }
+.wish-list{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px; }
+.wish-item{ background: rgba(255,255,255,0.03); padding:10px; border-radius:8px; }
+
+.back{ color:#cfe8ff; text-decoration:none; font-size:0.95rem; }
+
+/* снег — контейнер */
+#snow{ position:fixed; left:0; top:0; width:100%; height:100%; pointer-events:none; z-index:5; }
+
+/* адаптив */
+@media(max-width:560px){
+  .header h1{ font-size:1.4rem; }
+  .photo img{ height:110px; }
+}
+
+/* 🌌 Фон неба */
+.background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#00111a, #002b40);
+  overflow: hidden;
+  z-index: -1;
+}
+
+/* 🌕 Луна */
+.moon {
+  position: absolute;
+  top: 60px;
+  right: 80px;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle at 30% 30%, #fff, #ddd 70%);
+  border-radius: 50%;
+  box-shadow: 0 0 30px #fff;
+  animation: moon-glow 3s infinite alternate;
+}
+
+@keyframes moon-glow {
+  from { box-shadow: 0 0 20px #fff; }
+  to { box-shadow: 0 0 40px #fff; }
+}
+
+/* 🎅 Дед Мороз в санях */
+.santa {
+  position: absolute;
+  width: 150px;
+  height: 80px;
+  background: url("images/santa.png") no-repeat center/contain;
+  top: 150px;
+  left: -200px;
+  animation: santa-fly 15s linear infinite;
+}
+
+@keyframes santa-fly {
+  0% { left: -200px; top: 150px; }
+  50% { top: 130px; }
+  100% { left: 110%; top: 160px; }
+}
+
+/* 🌲 Нижняя полоса с ёлками */
+.trees {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 200px;
+  background: url("images/trees.png") repeat-x bottom/contain;
+  animation: trees-move 20s linear infinite;
+}
+
+@keyframes trees-move {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* 🌌 Нежное звёздное небо */
+.stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -2;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.9; }
+}
+
+/* 🌠 Улучшенная падающая звезда */
+.shooting-star {
+  position: absolute;
+  width: 140px;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(255,255,255,1), rgba(255,255,255,0));
+  border-radius: 50%;
+  opacity: 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+  z-index: 2;
+  box-shadow: 0 0 8px rgba(255,255,255,0.8);
+  animation: shooting 2s ease-out forwards;
+}
+
+@keyframes shooting {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(45deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.9;
+    transform: translate(350px, 350px) rotate(45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(400px, 400px) rotate(45deg);
+  }
+}
+
+
+/* ❄️ Слоистый снег */
+.snow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.snowflake {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.9;
+  animation: fall linear forwards;
+  filter: blur(0.5px);
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) translateX(var(--drift, 0));
+    opacity: 0.3;
+  }
+}
+
+/* 🌟 Стиль праздничной надписи */
+.newyear-title {
+  position: relative;
+  font-size: 2.5em;
+  color: #fff;
+  text-align: center;
+  margin-top: 15%;
+  text-shadow: 0 0 10px #fff, 0 0 20px #00ccff, 0 0 40px #00ffff, 0 0 80px #66ffff;
+  animation: glow 3s ease-in-out infinite alternate;
+  font-family: 'Pacifico', cursive;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 10px #fff, 0 0 20px #00ccff, 0 0 40px #00ffff, 0 0 80px #66ffff;
+  }
+  to {
+    text-shadow: 0 0 20px #fff, 0 0 40px #ff99ff, 0 0 80px #ff66ff, 0 0 120px #ff33ff;
+  }
+}
+
+/* ✨ Подзаголовок */
+.newyear-subtitle {
+  text-align: center;
+  color: #f0f8ff;
+  font-size: 1.2em;
+  opacity: 0;
+  animation: appear 2s ease-in-out 1s forwards;
+  font-family: 'Comic Neue', sans-serif;
+}
+
+@keyframes appear {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
